@@ -146,34 +146,21 @@ function sync_single_session_message(string $sessionId, array &$session, string 
     $messageId = isset($session['telegram_message_id']) ? (int) $session['telegram_message_id'] : 0;
 
     if ($messageId > 0) {
-        $res = telegram_request('editMessageText', [
+        telegram_request('deleteMessage', [
             'chat_id' => TELEGRAM_CHAT_ID,
             'message_id' => $messageId,
-            'text' => $text,
-            'parse_mode' => 'HTML',
-            'reply_markup' => $keyboard,
         ]);
-
-        if (!empty($res['ok'])) {
-            return;
-        }
-
-        $desc = (string) ($res['description'] ?? '');
-        if (stripos($desc, 'message is not modified') !== false) {
-            return;
-        }
+        $session['telegram_message_id'] = null;
     }
 
-    if ($messageId === 0) {
-        $res = telegram_request('sendMessage', [
-            'chat_id' => TELEGRAM_CHAT_ID,
-            'text' => $text,
-            'parse_mode' => 'HTML',
-            'reply_markup' => $keyboard,
-        ]);
+    $res = telegram_request('sendMessage', [
+        'chat_id' => TELEGRAM_CHAT_ID,
+        'text' => $text,
+        'parse_mode' => 'HTML',
+        'reply_markup' => $keyboard,
+    ]);
 
-        if (!empty($res['ok']) && !empty($res['result']['message_id'])) {
-            $session['telegram_message_id'] = (int) $res['result']['message_id'];
-        }
+    if (!empty($res['ok']) && !empty($res['result']['message_id'])) {
+        $session['telegram_message_id'] = (int) $res['result']['message_id'];
     }
 }
