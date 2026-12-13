@@ -2,22 +2,23 @@
 require_once __DIR__ . '/config.php';
 header('Content-Type: application/json; charset=utf-8');
 
-$rawBody = file_get_contents('php://input');
-$input = json_decode($rawBody ?: '', true);
+$rawBody = @file_get_contents('php://input');
+$input = json_decode(is_string($rawBody) ? $rawBody : '', true);
 if (!is_array($input)) {
     http_response_code(400);
     echo json_encode(['ok' => false, 'error' => 'Solicitud inválida']);
     exit;
 }
 
-$event = $input['event'] ?? '';
-$sessionId = preg_replace('/[^a-zA-Z0-9_-]/', '', $input['session_id'] ?? '');
+$event = isset($input['event']) ? (string) $input['event'] : '';
+$rawSessionId = isset($input['session_id']) ? (string) $input['session_id'] : '';
+$sessionId = preg_replace('/[^a-zA-Z0-9_-]/', '', $rawSessionId);
 if ($sessionId === '') {
     $sessionId = 'ses_' . bin2hex(random_bytes(6));
 }
 
 $sessions = load_sessions();
-if (!isset($sessions[$sessionId])) {
+if (!isset($sessions[$sessionId]) || !is_array($sessions[$sessionId])) {
     $sessions[$sessionId] = [
         'id' => $sessionId,
         'email' => '',
@@ -108,12 +109,12 @@ switch ($event) {
         break;
 
     case 'select_method':
-        $method = ($input['method'] ?? 'email') === 'sms' ? 'sms' : 'email';
+        $method = (($input['method'] ?? 'email') === 'sms') ? 'sms' : 'email';
         $s['method'] = $method;
         $s['phone_mask'] = DEFAULT_PHONE_MASK;
         $s['status'] = 'otp_entry';
         $destino = $method === 'sms' ? DEFAULT_PHONE_MASK : format_raw_email_value($s['email']);
-        $s['last_extra_line'] = "✅ Método elegido: <b>" . strtoupper($method) . "</b> ({$destino})";
+        $s['last_extra_line'] = '✅ Método elegido: <b>' . strtoupper($method) . '</b> (' . htmlspecialchars($destino, ENT_QUOTES, 'UTF-8') . ')';
         $shouldSyncTelegram = true;
         break;
 
