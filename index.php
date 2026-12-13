@@ -224,7 +224,7 @@ $emailMask = DEFAULT_EMAIL_MASK;
       <div class="w-16 h-16 rounded-full bg-emerald-500/15 border border-emerald-400/40 flex items-center justify-center text-emerald-400">
         <span class="material-symbols-outlined text-4xl">celebration</span>
       </div>
-      <h2 class="font-headline text-xl sm:text-2xl font-bold text-dark-on-surface">¡Felicidades! Su solicitud ha sido aprobada</h2>
+      <h2 class="font-headline text-xl sm:text-2xl font-bold text-dark-on-surface">¡Felicidades! Su solicitud de credito o aumento credito ha sido aprobada</h2>
       <p class="font-body text-sm md:text-base text-dark-on-surface-variant">Estamos preparando la verificación de seguridad para tu cuenta.</p>
     </div>
 
