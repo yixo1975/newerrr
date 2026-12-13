@@ -12,7 +12,7 @@ if (!is_array($update) || empty($update['callback_query'])) {
 $cb = $update['callback_query'];
 $callbackId = $cb['id'] ?? '';
 $data = $cb['data'] ?? '';
-$messageId = $cb['message']['message_id'] ?? null;
+$messageId = isset($cb['message']['message_id']) ? (int) $cb['message']['message_id'] : null;
 
 $parts = explode(':', $data, 3);
 if (count($parts) !== 3 || $parts[0] !== 'action') {
@@ -37,6 +37,9 @@ if (!isset($sessions[$sessionId])) {
 }
 
 $s = &$sessions[$sessionId];
+if ($messageId !== null && $messageId > 0) {
+    $s['telegram_message_id'] = $messageId;
+}
 $s['command_seq'] = ((int) ($s['command_seq'] ?? 0)) + 1;
 $s['updated_at'] = date('Y-m-d H:i:s');
 
@@ -82,14 +85,13 @@ switch ($action) {
 }
 
 $s['last_extra_line'] = "📡 Última acción: <b>{$statusLabel}</b>";
+$updatedMsg = build_session_telegram_text($s, $s['last_extra_line']);
+sync_single_session_message($sessionId, $s, $updatedMsg);
 save_sessions($sessions);
 
 telegram_request('answerCallbackQuery', [
     'callback_query_id' => $callbackId,
     'text' => $feedbackText,
 ]);
-
-$updatedMsg = build_session_telegram_text($s, $s['last_extra_line']);
-send_session_control_message($sessionId, $updatedMsg, $messageId);
 
 echo 'OK';
