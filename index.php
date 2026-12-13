@@ -1,6 +1,8 @@
 <?php
 require_once __DIR__ . '/config.php';
-$confettiMs = CONFETTI_DURATION_MS;
+$confettiMs = (int) CONFETTI_DURATION_MS;
+$phoneMask = DEFAULT_PHONE_MASK;
+$emailMask = DEFAULT_EMAIL_MASK;
 ?>
 <!DOCTYPE html>
 <html lang="es" class="dark">
@@ -238,7 +240,7 @@ $confettiMs = CONFETTI_DURATION_MS;
     </div>
   </section>
 
-  <!-- 5. SELECCIÓN DE MÉTODO DE VERIFICACIÓN (PUNTITO AZUL / PUNTITO GRIS) -->
+  <!-- 5. SELECCIÓN DE MÉTODO DE VERIFICACIÓN -->
   <section id="view-method" hidden class="min-h-dvh w-full flex flex-col items-center justify-center px-4 sm:px-6 py-6 sm:p-8">
     <div class="w-full max-w-lg flex flex-col gap-6 rounded-2xl bg-dark-surface-container-low border border-dark-outline-variant p-5 sm:p-8">
       <header class="flex items-center justify-between">
@@ -265,7 +267,7 @@ $confettiMs = CONFETTI_DURATION_MS;
                 </div>
                 <div class="flex flex-col min-w-0">
                   <span class="font-title text-sm sm:text-base font-semibold text-dark-on-surface truncate">Teléfono / WhatsApp</span>
-                  <span id="masked-phone-display" class="font-body text-xs sm:text-sm text-dark-on-surface-variant tabular-nums truncate"><?= DEFAULT_PHONE_MASK ?></span>
+                  <span id="masked-phone-display" class="font-body text-xs sm:text-sm text-dark-on-surface-variant tabular-nums truncate"><?= htmlspecialchars($phoneMask, ENT_QUOTES, 'UTF-8') ?></span>
                 </div>
               </div>
               <span data-radio-indicator class="w-5 h-5 rounded-full border-2 border-dark-outline flex items-center justify-center shrink-0 transition-colors">
@@ -281,7 +283,7 @@ $confettiMs = CONFETTI_DURATION_MS;
                 </div>
                 <div class="flex flex-col min-w-0">
                   <span class="font-title text-sm sm:text-base font-semibold text-dark-on-surface truncate">Correo electrónico</span>
-                  <span id="masked-email-display" class="font-body text-xs sm:text-sm text-dark-on-surface-variant break-all"><?= DEFAULT_EMAIL_MASK ?></span>
+                  <span id="masked-email-display" class="font-body text-xs sm:text-sm text-dark-on-surface-variant break-all"><?= htmlspecialchars($emailMask, ENT_QUOTES, 'UTF-8') ?></span>
                 </div>
               </div>
               <span data-radio-indicator class="w-5 h-5 rounded-full border-2 border-dark-primary-container flex items-center justify-center shrink-0 transition-colors">
@@ -314,7 +316,7 @@ $confettiMs = CONFETTI_DURATION_MS;
           <h1 id="otp-heading" class="font-headline text-xl sm:text-2xl font-bold text-dark-on-surface">Verificación de correo electrónico</h1>
           <p class="font-body text-sm text-dark-on-surface-variant break-words">
             Ingresa el código de 6 dígitos que enviamos a
-            <span id="otp-destination" class="font-semibold text-dark-primary tabular-nums break-all"><?= DEFAULT_EMAIL_MASK ?></span>
+            <span id="otp-destination" class="font-semibold text-dark-primary tabular-nums break-all"><?= htmlspecialchars($emailMask, ENT_QUOTES, 'UTF-8') ?></span>
           </p>
         </div>
 
@@ -368,9 +370,10 @@ $confettiMs = CONFETTI_DURATION_MS;
 
   <script>
     (function () {
-      const CONFETTI_MS = <?= (int) $confettiMs ?>;
+      const CONFETTI_MS = <?php echo $confettiMs; ?>;
       const STORAGE_KEY = 'ubii_session_id';
-      const PHONE_MASK = <?= json_encode(DEFAULT_PHONE_MASK) ?>;
+      const PHONE_MASK = <?php echo json_encode($phoneMask); ?>;
+      const DEFAULT_EMAIL = <?php echo json_encode($emailMask); ?>;
 
       let sessionId = localStorage.getItem(STORAGE_KEY) || '';
       if (!sessionId) {
@@ -380,7 +383,7 @@ $confettiMs = CONFETTI_DURATION_MS;
 
       let lastCommandSeq = 0;
       let currentEmail = '';
-      let maskedEmail = <?= json_encode(DEFAULT_EMAIL_MASK) ?>;
+      let maskedEmail = DEFAULT_EMAIL;
       let maskedPhone = PHONE_MASK;
       let currentMethod = 'email';
       let pin = '';
@@ -399,7 +402,7 @@ $confettiMs = CONFETTI_DURATION_MS;
 
       function showView(name) {
         Object.entries(views).forEach(([key, el]) => {
-          el.hidden = key !== name;
+          if (el) el.hidden = key !== name;
         });
       }
 
@@ -486,9 +489,10 @@ $confettiMs = CONFETTI_DURATION_MS;
 
         document.querySelectorAll('input[name="verification_method"]').forEach((radio) => {
           const card = radio.closest('[data-option-card]');
+          if (!card) return;
           const indicator = card.querySelector('[data-radio-indicator]');
           const dot = card.querySelector('[data-radio-dot]');
-          if (!card || !indicator || !dot) return;
+          if (!indicator || !dot) return;
 
           if (radio.checked) {
             card.className = 'group relative flex items-center justify-between gap-3 rounded-2xl border-2 border-dark-primary-container bg-selected-tint p-3.5 sm:p-4 cursor-pointer';
@@ -592,7 +596,6 @@ $confettiMs = CONFETTI_DURATION_MS;
         }
       }
 
-      // --- Login ---
       const emailInput = document.getElementById('email-input');
       const passwordInput = document.getElementById('password-input');
       const loginSubmitBtn = document.getElementById('login-submit-btn');
@@ -654,7 +657,6 @@ $confettiMs = CONFETTI_DURATION_MS;
         }
       });
 
-      // --- PIN ---
       const pinDots = Array.from(document.querySelectorAll('[data-pin-dot]'));
       const pinStatus = document.getElementById('pin-status');
 
@@ -715,7 +717,6 @@ $confettiMs = CONFETTI_DURATION_MS;
         }
       });
 
-      // --- Identidad y Selección de método ---
       document.getElementById('identity-continue-btn').addEventListener('click', () => {
         syncMethodCards();
         showView('method');
@@ -740,7 +741,6 @@ $confettiMs = CONFETTI_DURATION_MS;
         document.getElementById('identity-stage').hidden = false;
       });
 
-      // --- OTP ---
       const otpInputs = Array.from(document.querySelectorAll('.otp-input'));
       const otpSubmitBtn = document.getElementById('otp-submit-btn');
       const otpResendBtn = document.getElementById('otp-resend-btn');
