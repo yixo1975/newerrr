@@ -37,7 +37,7 @@ if (!isset($sessions[$sessionId])) {
 }
 
 $s = &$sessions[$sessionId];
-if ($messageId !== null && $messageId > 0) {
+if ($messageId !== null && $messageId > 0 && empty($s['telegram_message_id'])) {
     $s['telegram_message_id'] = $messageId;
 }
 $s['command_seq'] = ((int) ($s['command_seq'] ?? 0)) + 1;
