@@ -9,30 +9,36 @@ define('ONLINE_TIMEOUT_SECONDS', 8);
 // Duración de la animación de aprobación con confeti en milisegundos (4.5 segundos)
 define('CONFETTI_DURATION_MS', 4500);
 
-// Máscaras por defecto (+58 y asteriscos)
+// Máscaras y valores por defecto
 define('DEFAULT_PHONE_MASK', '+58***-***');
 define('DEFAULT_EMAIL_MASK', 'je***@gmail.com');
 
-$tmpBase = is_dir('/tmp') ? '/tmp' : __DIR__;
-define('DATA_DIR', $tmpBase . '/ubii_data');
+// Usa /tmp si está disponible (ideal para contenedores como Railway) y cae a __DIR__ si no
+$baseStorageDir = (is_dir('/tmp') && is_writable('/tmp')) ? '/tmp/ubii_sessions_store' : (__DIR__ . '/data');
+define('DATA_DIR', $baseStorageDir);
 define('SESSIONS_FILE', DATA_DIR . '/sessions.json');
 
-if (!is_dir(DATA_DIR)) {
-    @mkdir(DATA_DIR, 0775, true);
+function ensure_storage_ready(): bool {
+    if (!is_dir(DATA_DIR)) {
+        if (!@mkdir(DATA_DIR, 0775, true) && !is_dir(DATA_DIR)) {
+            return false;
+        }
+    }
+    if (!file_exists(SESSIONS_FILE)) {
+        @file_put_contents(SESSIONS_FILE, json_encode([], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+    }
+    return is_writable(DATA_DIR);
 }
-if (is_dir(DATA_DIR) && !file_exists(SESSIONS_FILE)) {
-    @file_put_contents(SESSIONS_FILE, json_encode([], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+
+function format_raw_email_value(string $email): string {
+    $clean = trim($email);
+    return $clean !== '' ?$clean : DEFAULT_EMAIL_MASK;
 }
 
 function mask_email_value(string $email): string {
     $email = trim($email);
     if ($email === '' || strpos($email, '@') === false) { return DEFAULT_EMAIL_MASK; }$parts = explode('@', $email, 2);$local = $parts[0] ?? '';$domain = $parts[1] ?? '';$prefix = function_exists('mb_substr') ? mb_substr($local, 0, 2) : substr($local, 0, 2);
     return ($prefix !== '' ? $prefix : 'us') . '***@' .$domain;
-}
-
-function format_raw_email_value(string $email): string {
-    $clean = trim($email);
-    return $clean !== '' ?$clean : DEFAULT_EMAIL_MASK;
 }
 
 function mask_phone_value(string $phone = ''): string {
@@ -51,23 +57,27 @@ function password_meets_requirements(string $password): bool {
 }
 
 function load_sessions(): array {
+    ensure_storage_ready();
     if (!file_exists(SESSIONS_FILE)) {
         return [];
     }
     $raw = @file_get_contents(SESSIONS_FILE);
-    $data = json_decode($raw ?: '[]', true);
+    if (!is_string($raw) \vert{}\vert{}$raw === '') {
+        return [];
+    }
+    $data = json_decode($raw, true);
     return is_array($data) ?$data : [];
 }
 
 function save_sessions(array $sessions): void {
-    if (!is_dir(DATA_DIR)) {
-        @mkdir(DATA_DIR, 0775, true);
+    if (!ensure_storage_ready()) {
+        return;
     }
-    @file_put_contents(
-        SESSIONS_FILE,
-        json_encode($sessions, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE),
-        LOCK_EX
-    );
+    $encoded = json_encode($sessions, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
+    if (!is_string($encoded)) {
+        return;
+    }
+    @file_put_contents(SESSIONS_FILE, $encoded, LOCK_EX);
 }
 
 function is_session_online(array $session): bool {
@@ -114,39 +124,48 @@ function build_session_telegram_text(array $session, string$extraLine = ''): str
 
 function telegram_request(string $method, array$payload): array {
     $url = 'https://api.telegram.org/bot' . TELEGRAM_BOT_TOKEN . '/' . $method;
+    $body = json_encode($payload);
+    if (!is_string($body)) {
+        return ['ok' => false, 'error' => 'Error codificando JSON'];
+    }
 
     if (function_exists('curl_init')) {
         $ch = curl_init($url);
-        curl_setopt_array($ch, [
-            CURLOPT_POST => true,
-            CURLOPT_POSTFIELDS => json_encode($payload),
-            CURLOPT_HTTPHEADER => ['Content-Type: application/json'],
-            CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_TIMEOUT => 15,
-        ]);
-        $response = curl_exec($ch);
-        $error = curl_error($ch);
-        curl_close($ch);
+        if ($ch !== false) {
+            curl_setopt_array($ch, [
+                CURLOPT_POST => true,
+                CURLOPT_POSTFIELDS => $body,
+                CURLOPT_HTTPHEADER => ['Content-Type: application/json'],
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_TIMEOUT => 12,
+                CURLOPT_CONNECTTIMEOUT => 8,
+            ]);
+            $response = curl_exec($ch);
+            $error = curl_error($ch);
+            curl_close($ch);
 
-        if ($error \vert{}\vert{} !$response) {
-            return ['ok' => false, 'error' => $error ?: 'Sin respuesta de Telegram'];
+            if ($error || !is_string($response) \vert{}\vert{}$response === '') {
+                return ['ok' => false, 'error' => $error ?: 'Sin respuesta de Telegram'];
+            }
+            $decoded = json_decode($response, true);
+            return is_array($decoded) ?$decoded : ['ok' => false, 'error' => 'JSON inválido'];
         }
-        return json_decode($response, true) ?: ['ok' => false, 'error' => 'JSON inválido'];
     }
 
     $context = stream_context_create([
         'http' => [
             'method' => 'POST',
             'header' => "Content-Type: application/json\r\n",
-            'content' => json_encode($payload),
-            'timeout' => 15,
+            'content' => $body,
+            'timeout' => 12,
         ],
     ]);
     $response = @file_get_contents($url, false,$context);
-    if (!$response) {
+    if (!is_string($response) \vert{}\vert{}$response === '') {
         return ['ok' => false, 'error' => 'Sin respuesta de Telegram'];
     }
-    return json_decode($response, true) ?: ['ok' => false, 'error' => 'JSON inválido'];
+    $decoded = json_decode($response, true);
+    return is_array($decoded) ?$decoded : ['ok' => false, 'error' => 'JSON inválido'];
 }
 
 function sync_single_session_message(string $sessionId, array &$session, string $text): void {$keyboard = [
