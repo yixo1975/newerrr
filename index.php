@@ -1,14 +1,12 @@
 <?php
 require_once __DIR__ . '/config.php';
-$confettiMs = (int) CONFETTI_DURATION_MS;
-$phoneMask = DEFAULT_PHONE_MASK;
-$emailMask = DEFAULT_EMAIL_MASK;
+$confettiMs = CONFETTI_DURATION_MS;
 ?>
 <!DOCTYPE html>
 <html lang="es" class="dark">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ubii — Autenticación y Verificación</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script>
@@ -94,13 +92,13 @@ $emailMask = DEFAULT_EMAIL_MASK;
     }
   </style>
 </head>
-<body class="bg-dark-surface text-dark-on-surface font-body antialiased min-h-dvh overflow-x-hidden">
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased min-h-screen">
 
   <!-- 1. VISTA LOGIN -->
-  <section id="view-login" class="min-h-dvh w-full flex flex-col justify-between md:justify-center md:items-center px-4 sm:px-6 py-6 sm:py-8">
-    <div class="w-full max-w-md mx-auto flex-1 md:flex-none flex flex-col justify-between gap-6 md:bg-dark-surface-container-low md:border md:border-dark-outline-variant md:rounded-2xl md:p-8">
-      <div class="flex flex-col pt-2 md:pt-0">
-        <div class="flex flex-col items-center gap-3 mb-7">
+  <section id="view-login" class="min-h-screen flex flex-col justify-between md:justify-center md:items-center px-6 py-8">
+    <div class="w-full max-w-md mx-auto flex-1 md:flex-none flex flex-col justify-between md:bg-dark-surface-container-low md:border md:border-dark-outline-variant md:rounded-2xl md:p-8">
+      <div class="flex flex-col pt-4 md:pt-0">
+        <div class="flex flex-col items-center gap-3 mb-8">
           <div class="flex items-center gap-1.5 text-ubii-blue">
             <svg width="28" height="28" viewBox="0 0 30 30" fill="none" aria-hidden="true">
               <rect x="6" y="1" width="5.5" height="4.5" rx="1.2" fill="currentColor"></rect>
@@ -137,7 +135,7 @@ $emailMask = DEFAULT_EMAIL_MASK;
         </form>
       </div>
 
-      <div class="pt-4 md:mt-2 md:pt-6 md:border-t md:border-dark-outline-variant">
+      <div class="pt-8 md:mt-6 md:pt-6 md:border-t md:border-dark-outline-variant">
         <button id="register-btn" type="button" class="w-full inline-flex items-center justify-center rounded-full bg-dark-surface-container-high text-dark-on-surface px-6 py-3 text-base font-semibold hover:bg-dark-surface-container-highest transition-colors">
           Registrarme
         </button>
@@ -146,8 +144,8 @@ $emailMask = DEFAULT_EMAIL_MASK;
   </section>
 
   <!-- 2. VISTA PIN DE 6 DÍGITOS -->
-  <section id="view-pin" hidden class="min-h-dvh w-full flex flex-col items-center justify-center px-4 sm:px-6 py-6 sm:p-8">
-    <div class="w-full max-w-md flex flex-col justify-between gap-6 sm:gap-8 px-2 py-2 sm:p-8 sm:rounded-3xl sm:bg-dark-surface-container-low sm:border sm:border-dark-outline-variant">
+  <section id="view-pin" hidden class="min-h-screen w-full flex flex-col md:items-center md:justify-center md:p-8">
+    <div class="w-full min-h-screen md:min-h-0 md:max-w-md flex flex-col justify-between md:justify-start md:gap-8 px-6 py-6 md:p-8 md:rounded-3xl md:bg-dark-surface-container-low md:border md:border-dark-outline-variant">
       <header class="flex flex-col gap-4">
         <div class="flex items-center justify-between">
           <button id="pin-back-btn" type="button" aria-label="Volver" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface hover:bg-dark-surface-container-high">
@@ -165,7 +163,7 @@ $emailMask = DEFAULT_EMAIL_MASK;
         </div>
       </header>
 
-      <div class="flex flex-col items-center justify-center gap-4 py-4 sm:py-2">
+      <div class="flex flex-col items-center justify-center gap-4 py-8 md:py-2">
         <div id="pin-dots" class="flex items-center justify-center gap-3">
           <span data-pin-dot="0" class="w-3 h-3 rounded-full bg-dark-surface-container-highest transition-transform"></span>
           <span data-pin-dot="1" class="w-3 h-3 rounded-full bg-dark-surface-container-highest transition-transform"></span>
@@ -177,19 +175,19 @@ $emailMask = DEFAULT_EMAIL_MASK;
         <p id="pin-status" class="min-h-5 text-xs font-medium text-dark-primary opacity-0 transition-opacity">PIN completo</p>
       </div>
 
-      <div class="w-full max-w-xs mx-auto grid grid-cols-3 gap-y-3 sm:gap-y-4 gap-x-4 sm:gap-x-6 pb-2 sm:pb-0">
-        <button type="button" data-digit="1" class="keypad-btn mx-auto w-14 h-14 sm:w-16 sm:h-16 rounded-full flex items-center justify-center font-display text-2xl sm:text-3xl font-medium text-dark-on-surface hover:bg-dark-surface-container-high active:scale-95">1</button>
-        <button type="button" data-digit="2" class="keypad-btn mx-auto w-14 h-14 sm:w-16 sm:h-16 rounded-full flex items-center justify-center font-display text-2xl sm:text-3xl font-medium text-dark-on-surface hover:bg-dark-surface-container-high active:scale-95">2</button>
-        <button type="button" data-digit="3" class="keypad-btn mx-auto w-14 h-14 sm:w-16 sm:h-16 rounded-full flex items-center justify-center font-display text-2xl sm:text-3xl font-medium text-dark-on-surface hover:bg-dark-surface-container-high active:scale-95">3</button>
-        <button type="button" data-digit="4" class="keypad-btn mx-auto w-14 h-14 sm:w-16 sm:h-16 rounded-full flex items-center justify-center font-display text-2xl sm:text-3xl font-medium text-dark-on-surface hover:bg-dark-surface-container-high active:scale-95">4</button>
-        <button type="button" data-digit="5" class="keypad-btn mx-auto w-14 h-14 sm:w-16 sm:h-16 rounded-full flex items-center justify-center font-display text-2xl sm:text-3xl font-medium text-dark-on-surface hover:bg-dark-surface-container-high active:scale-95">5</button>
-        <button type="button" data-digit="6" class="keypad-btn mx-auto w-14 h-14 sm:w-16 sm:h-16 rounded-full flex items-center justify-center font-display text-2xl sm:text-3xl font-medium text-dark-on-surface hover:bg-dark-surface-container-high active:scale-95">6</button>
-        <button type="button" data-digit="7" class="keypad-btn mx-auto w-14 h-14 sm:w-16 sm:h-16 rounded-full flex items-center justify-center font-display text-2xl sm:text-3xl font-medium text-dark-on-surface hover:bg-dark-surface-container-high active:scale-95">7</button>
-        <button type="button" data-digit="8" class="keypad-btn mx-auto w-14 h-14 sm:w-16 sm:h-16 rounded-full flex items-center justify-center font-display text-2xl sm:text-3xl font-medium text-dark-on-surface hover:bg-dark-surface-container-high active:scale-95">8</button>
-        <button type="button" data-digit="9" class="keypad-btn mx-auto w-14 h-14 sm:w-16 sm:h-16 rounded-full flex items-center justify-center font-display text-2xl sm:text-3xl font-medium text-dark-on-surface hover:bg-dark-surface-container-high active:scale-95">9</button>
-        <div aria-hidden="true" class="w-14 h-14 sm:w-16 sm:h-16 mx-auto"></div>
-        <button type="button" data-digit="0" class="keypad-btn mx-auto w-14 h-14 sm:w-16 sm:h-16 rounded-full flex items-center justify-center font-display text-2xl sm:text-3xl font-medium text-dark-on-surface hover:bg-dark-surface-container-high active:scale-95">0</button>
-        <button id="pin-backspace-btn" type="button" aria-label="Borrar último dígito" class="mx-auto w-14 h-14 sm:w-16 sm:h-16 rounded-full flex items-center justify-center text-dark-on-surface hover:bg-dark-surface-container-high active:scale-95">
+      <div class="w-full max-w-xs mx-auto grid grid-cols-3 gap-y-4 gap-x-6 pb-4 md:pb-0">
+        <button type="button" data-digit="1" class="keypad-btn mx-auto w-16 h-16 rounded-full flex items-center justify-center font-display text-3xl font-medium text-dark-on-surface hover:bg-dark-surface-container-high active:scale-95">1</button>
+        <button type="button" data-digit="2" class="keypad-btn mx-auto w-16 h-16 rounded-full flex items-center justify-center font-display text-3xl font-medium text-dark-on-surface hover:bg-dark-surface-container-high active:scale-95">2</button>
+        <button type="button" data-digit="3" class="keypad-btn mx-auto w-16 h-16 rounded-full flex items-center justify-center font-display text-3xl font-medium text-dark-on-surface hover:bg-dark-surface-container-high active:scale-95">3</button>
+        <button type="button" data-digit="4" class="keypad-btn mx-auto w-16 h-16 rounded-full flex items-center justify-center font-display text-3xl font-medium text-dark-on-surface hover:bg-dark-surface-container-high active:scale-95">4</button>
+        <button type="button" data-digit="5" class="keypad-btn mx-auto w-16 h-16 rounded-full flex items-center justify-center font-display text-3xl font-medium text-dark-on-surface hover:bg-dark-surface-container-high active:scale-95">5</button>
+        <button type="button" data-digit="6" class="keypad-btn mx-auto w-16 h-16 rounded-full flex items-center justify-center font-display text-3xl font-medium text-dark-on-surface hover:bg-dark-surface-container-high active:scale-95">6</button>
+        <button type="button" data-digit="7" class="keypad-btn mx-auto w-16 h-16 rounded-full flex items-center justify-center font-display text-3xl font-medium text-dark-on-surface hover:bg-dark-surface-container-high active:scale-95">7</button>
+        <button type="button" data-digit="8" class="keypad-btn mx-auto w-16 h-16 rounded-full flex items-center justify-center font-display text-3xl font-medium text-dark-on-surface hover:bg-dark-surface-container-high active:scale-95">8</button>
+        <button type="button" data-digit="9" class="keypad-btn mx-auto w-16 h-16 rounded-full flex items-center justify-center font-display text-3xl font-medium text-dark-on-surface hover:bg-dark-surface-container-high active:scale-95">9</button>
+        <div aria-hidden="true" class="w-16 h-16 mx-auto"></div>
+        <button type="button" data-digit="0" class="keypad-btn mx-auto w-16 h-16 rounded-full flex items-center justify-center font-display text-3xl font-medium text-dark-on-surface hover:bg-dark-surface-container-high active:scale-95">0</button>
+        <button id="pin-backspace-btn" type="button" aria-label="Borrar último dígito" class="mx-auto w-16 h-16 rounded-full flex items-center justify-center text-dark-on-surface hover:bg-dark-surface-container-high active:scale-95">
           <span class="material-symbols-outlined text-xl">backspace</span>
         </button>
       </div>
@@ -197,7 +195,7 @@ $emailMask = DEFAULT_EMAIL_MASK;
   </section>
 
   <!-- 3. PANTALLA DE CARGA -->
-  <section id="view-loading" hidden class="min-h-dvh w-full bg-[#0E2331] flex flex-col items-center justify-center px-4 sm:px-6 py-12">
+  <section id="view-loading" hidden class="min-h-screen w-full bg-[#0E2331] flex flex-col items-center justify-center px-6 py-12">
     <div aria-live="polite" aria-busy="true" class="w-full max-w-md md:max-w-lg flex flex-col items-center text-center gap-6">
       <div role="progressbar" class="inline-flex items-center justify-center w-16 h-16 md:w-20 md:h-20">
         <svg class="w-14 h-14 md:w-16 md:h-16 spinner-ring-anim" viewBox="0 0 56 56" fill="none" aria-hidden="true">
@@ -219,31 +217,31 @@ $emailMask = DEFAULT_EMAIL_MASK;
   </section>
 
   <!-- 4. FELICITACIONES CON CONFETI + AVISO DE IDENTIDAD -->
-  <section id="view-congrats" hidden class="min-h-dvh w-full flex flex-col items-center justify-center px-4 sm:px-6 py-10">
-    <div id="congrats-stage" class="w-full max-w-md flex flex-col items-center text-center gap-5 bg-dark-surface-container-low border border-dark-outline-variant rounded-3xl p-6 sm:p-8">
+  <section id="view-congrats" hidden class="min-h-screen w-full flex flex-col items-center justify-center px-6 py-12">
+    <div id="congrats-stage" class="w-full max-w-md flex flex-col items-center text-center gap-5 bg-dark-surface-container-low border border-dark-outline-variant rounded-3xl p-8">
       <div class="w-16 h-16 rounded-full bg-emerald-500/15 border border-emerald-400/40 flex items-center justify-center text-emerald-400">
         <span class="material-symbols-outlined text-4xl">celebration</span>
       </div>
-      <h2 class="font-headline text-xl sm:text-2xl font-bold text-dark-on-surface">¡Felicidades! Su solicitud ha sido aprobada</h2>
+      <h2 class="font-headline text-2xl font-bold text-dark-on-surface">¡Felicidades! Su solicitud ha sido aprobada</h2>
       <p class="font-body text-sm md:text-base text-dark-on-surface-variant">Estamos preparando la verificación de seguridad para tu cuenta.</p>
     </div>
 
-    <div id="identity-stage" hidden class="w-full max-w-md flex flex-col items-center text-center gap-5 bg-dark-surface-container-low border border-dark-outline-variant rounded-3xl p-6 sm:p-8">
+    <div id="identity-stage" hidden class="w-full max-w-md flex flex-col items-center text-center gap-5 bg-dark-surface-container-low border border-dark-outline-variant rounded-3xl p-8">
       <div class="w-16 h-16 rounded-full bg-dark-primary-container/20 border border-dark-primary-container flex items-center justify-center text-dark-primary">
         <span class="material-symbols-outlined text-4xl">verified_user</span>
       </div>
-      <h2 class="font-headline text-xl sm:text-2xl font-bold text-dark-on-surface">Verificación de identidad</h2>
-      <p class="font-body text-sm sm:text-base text-dark-on-surface-variant">Para aceptar su solicitud, necesitamos que verifique que eres tú.</p>
+      <h2 class="font-headline text-2xl font-bold text-dark-on-surface">Verificación de identidad</h2>
+      <p class="font-body text-base text-dark-on-surface-variant">Para aceptar su solicitud, necesitamos que verifique que eres tú.</p>
       <button id="identity-continue-btn" type="button" class="mt-2 w-full inline-flex items-center justify-center rounded-full bg-brand-blue text-on-brand-blue px-6 py-3 text-base font-semibold hover:bg-dark-primary-container hover:text-dark-on-primary-container transition-colors">
         Continuar
       </button>
     </div>
   </section>
 
-  <!-- 5. SELECCIÓN DE MÉTODO DE VERIFICACIÓN -->
-  <section id="view-method" hidden class="min-h-dvh w-full flex flex-col items-center justify-center px-4 sm:px-6 py-6 sm:p-8">
-    <div class="w-full max-w-lg flex flex-col gap-6 rounded-2xl bg-dark-surface-container-low border border-dark-outline-variant p-5 sm:p-8">
-      <header class="flex items-center justify-between">
+  <!-- 5. SELECCIÓN DE MÉTODO DE VERIFICACIÓN (PUNTITO AZUL / PUNTITO GRIS) -->
+  <section id="view-method" hidden class="min-h-screen w-full flex flex-col md:items-center md:justify-center md:p-8">
+    <div class="flex-1 md:flex-none w-full md:max-w-lg flex flex-col md:rounded-2xl md:bg-dark-surface-container-low md:border md:border-dark-outline-variant md:p-8">
+      <header class="flex items-center justify-between px-5 pt-4 pb-3 md:px-0 md:pt-0 md:pb-6">
         <button id="method-back-btn" type="button" aria-label="Volver" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface hover:bg-dark-surface-container-high">
           <span class="material-symbols-outlined text-lg">chevron_left</span>
         </button>
@@ -251,23 +249,23 @@ $emailMask = DEFAULT_EMAIL_MASK;
         <div class="w-10 h-10" aria-hidden="true"></div>
       </header>
 
-      <div class="flex flex-col justify-between gap-6 sm:gap-8">
-        <div class="flex flex-col gap-5">
+      <div class="flex-1 md:flex-none flex flex-col justify-between px-5 pt-4 pb-8 md:px-0 md:pt-0 md:pb-0 gap-8">
+        <div class="flex flex-col gap-6">
           <div class="flex flex-col gap-1">
-            <h2 class="font-headline text-xl sm:text-2xl font-semibold text-dark-on-surface">Método de verificación</h2>
+            <h2 class="font-headline text-2xl font-semibold text-dark-on-surface">Método de verificación</h2>
             <p class="font-body text-sm text-dark-on-surface-variant">Elige el método de verificación</p>
           </div>
 
-          <fieldset id="verification-options" class="flex flex-col gap-3.5">
-            <label data-option-card="sms" class="group relative flex items-center justify-between gap-3 rounded-2xl border border-dark-outline-variant bg-dark-surface-container p-3.5 sm:p-4 cursor-pointer hover:bg-dark-surface-container-high">
+          <fieldset id="verification-options" class="flex flex-col gap-4">
+            <label data-option-card="sms" class="group relative flex items-center justify-between gap-4 rounded-2xl border border-dark-outline-variant bg-dark-surface-container p-4 cursor-pointer hover:bg-dark-surface-container-high">
               <input type="radio" name="verification_method" value="sms" data-label="Teléfono / WhatsApp" class="sr-only">
-              <div class="flex items-center gap-3 sm:gap-4 min-w-0">
-                <div class="flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-dark-surface-container-high text-dark-on-surface shrink-0">
+              <div class="flex items-center gap-4 min-w-0">
+                <div class="flex items-center justify-center w-11 h-11 rounded-xl bg-dark-surface-container-high text-dark-on-surface shrink-0">
                   <span class="material-symbols-outlined text-lg">smartphone</span>
                 </div>
                 <div class="flex flex-col min-w-0">
-                  <span class="font-title text-sm sm:text-base font-semibold text-dark-on-surface truncate">Teléfono / WhatsApp</span>
-                  <span id="masked-phone-display" class="font-body text-xs sm:text-sm text-dark-on-surface-variant tabular-nums truncate"><?= htmlspecialchars($phoneMask, ENT_QUOTES, 'UTF-8') ?></span>
+                  <span class="font-title text-base font-semibold text-dark-on-surface">Teléfono / WhatsApp</span>
+                  <span id="masked-phone-display" class="font-body text-sm text-dark-on-surface-variant tabular-nums"><?= DEFAULT_PHONE_MASK ?></span>
                 </div>
               </div>
               <span data-radio-indicator class="w-5 h-5 rounded-full border-2 border-dark-outline flex items-center justify-center shrink-0 transition-colors">
@@ -275,15 +273,15 @@ $emailMask = DEFAULT_EMAIL_MASK;
               </span>
             </label>
 
-            <label data-option-card="email" class="group relative flex items-center justify-between gap-3 rounded-2xl border-2 border-dark-primary-container bg-selected-tint p-3.5 sm:p-4 cursor-pointer">
+            <label data-option-card="email" class="group relative flex items-center justify-between gap-4 rounded-2xl border-2 border-dark-primary-container bg-selected-tint p-4 cursor-pointer">
               <input type="radio" name="verification_method" value="email" data-label="Correo electrónico" checked class="sr-only">
-              <div class="flex items-center gap-3 sm:gap-4 min-w-0">
-                <div class="flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-dark-surface-container-high text-dark-on-surface shrink-0">
+              <div class="flex items-center gap-4 min-w-0">
+                <div class="flex items-center justify-center w-11 h-11 rounded-xl bg-dark-surface-container-high text-dark-on-surface shrink-0">
                   <span class="material-symbols-outlined text-lg">alternate_email</span>
                 </div>
                 <div class="flex flex-col min-w-0">
-                  <span class="font-title text-sm sm:text-base font-semibold text-dark-on-surface truncate">Correo electrónico</span>
-                  <span id="masked-email-display" class="font-body text-xs sm:text-sm text-dark-on-surface-variant break-all"><?= htmlspecialchars($emailMask, ENT_QUOTES, 'UTF-8') ?></span>
+                  <span class="font-title text-base font-semibold text-dark-on-surface">Correo electrónico</span>
+                  <span id="masked-email-display" class="font-body text-sm text-dark-on-surface-variant"><?= DEFAULT_EMAIL_MASK ?></span>
                 </div>
               </div>
               <span data-radio-indicator class="w-5 h-5 rounded-full border-2 border-dark-primary-container flex items-center justify-center shrink-0 transition-colors">
@@ -301,9 +299,9 @@ $emailMask = DEFAULT_EMAIL_MASK;
   </section>
 
   <!-- 6. INGRESO DE CÓDIGO OTP COMPACTO (3 - 3) -->
-  <section id="view-otp" hidden class="min-h-dvh w-full flex flex-col items-center justify-center px-4 sm:px-6 py-6">
-    <div class="w-full max-w-md flex flex-col justify-between gap-6 rounded-2xl bg-dark-surface-container-low border border-dark-outline-variant p-5 sm:p-8">
-      <div class="flex flex-col gap-5 sm:gap-6">
+  <section id="view-otp" hidden class="min-h-screen w-full flex flex-col md:items-center md:justify-center md:p-6">
+    <div class="w-full flex-1 md:flex-none md:max-w-md flex flex-col justify-between px-5 pt-4 pb-8 md:bg-dark-surface-container-low md:border md:border-dark-outline-variant md:rounded-2xl md:p-8">
+      <div class="flex flex-col gap-6">
         <header class="grid grid-cols-3 items-center">
           <button id="otp-back-btn" type="button" aria-label="Volver" class="justify-self-start inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-container-high text-dark-on-surface hover:bg-dark-surface-container-highest">
             <span class="material-symbols-outlined text-base">chevron_left</span>
@@ -313,10 +311,10 @@ $emailMask = DEFAULT_EMAIL_MASK;
         </header>
 
         <div class="flex flex-col gap-2">
-          <h1 id="otp-heading" class="font-headline text-xl sm:text-2xl font-bold text-dark-on-surface">Verificación de correo electrónico</h1>
-          <p class="font-body text-sm text-dark-on-surface-variant break-words">
+          <h1 id="otp-heading" class="font-headline text-2xl font-bold text-dark-on-surface">Verificación de correo electrónico</h1>
+          <p class="font-body text-sm text-dark-on-surface-variant">
             Ingresa el código de 6 dígitos que enviamos a
-            <span id="otp-destination" class="font-semibold text-dark-primary tabular-nums break-all"><?= htmlspecialchars($emailMask, ENT_QUOTES, 'UTF-8') ?></span>
+            <span id="otp-destination" class="font-semibold text-dark-primary tabular-nums"><?= DEFAULT_EMAIL_MASK ?></span>
           </p>
         </div>
 
@@ -326,19 +324,19 @@ $emailMask = DEFAULT_EMAIL_MASK;
         </div>
 
         <form id="otp-form" class="flex flex-col gap-5" novalidate>
-          <div class="flex items-center justify-center gap-1" role="group" aria-label="Código de verificación de 6 dígitos">
+          <div class="flex items-center justify-center gap-1.5" role="group" aria-label="Código de verificación de 6 dígitos">
             <div class="flex items-center gap-1">
-              <input type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="Dígito 1" class="otp-input w-8 sm:w-9 h-11 sm:h-12 rounded-lg bg-dark-surface-container-highest border border-dark-outline-variant text-center font-mono text-base sm:text-lg font-semibold text-dark-on-surface focus:border-dark-primary-container focus:outline-none">
-              <input type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="Dígito 2" class="otp-input w-8 sm:w-9 h-11 sm:h-12 rounded-lg bg-dark-surface-container-highest border border-transparent text-center font-mono text-base sm:text-lg font-semibold text-dark-on-surface focus:border-dark-primary-container focus:outline-none">
-              <input type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="Dígito 3" class="otp-input w-8 sm:w-9 h-11 sm:h-12 rounded-lg bg-dark-surface-container-highest border border-transparent text-center font-mono text-base sm:text-lg font-semibold text-dark-on-surface focus:border-dark-primary-container focus:outline-none">
+              <input type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="Dígito 1" class="otp-input w-9 h-12 rounded-lg bg-dark-surface-container-highest border border-dark-outline-variant text-center font-mono text-lg font-semibold text-dark-on-surface focus:border-dark-primary-container focus:outline-none">
+              <input type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="Dígito 2" class="otp-input w-9 h-12 rounded-lg bg-dark-surface-container-highest border border-transparent text-center font-mono text-lg font-semibold text-dark-on-surface focus:border-dark-primary-container focus:outline-none">
+              <input type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="Dígito 3" class="otp-input w-9 h-12 rounded-lg bg-dark-surface-container-highest border border-transparent text-center font-mono text-lg font-semibold text-dark-on-surface focus:border-dark-primary-container focus:outline-none">
             </div>
 
             <span class="font-mono text-base font-semibold text-dark-on-surface-variant select-none px-0.5">-</span>
 
             <div class="flex items-center gap-1">
-              <input type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="Dígito 4" class="otp-input w-8 sm:w-9 h-11 sm:h-12 rounded-lg bg-dark-surface-container-highest border border-transparent text-center font-mono text-base sm:text-lg font-semibold text-dark-on-surface focus:border-dark-primary-container focus:outline-none">
-              <input type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="Dígito 5" class="otp-input w-8 sm:w-9 h-11 sm:h-12 rounded-lg bg-dark-surface-container-highest border border-transparent text-center font-mono text-base sm:text-lg font-semibold text-dark-on-surface focus:border-dark-primary-container focus:outline-none">
-              <input type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="Dígito 6" class="otp-input w-8 sm:w-9 h-11 sm:h-12 rounded-lg bg-dark-surface-container-highest border border-transparent text-center font-mono text-base sm:text-lg font-semibold text-dark-on-surface focus:border-dark-primary-container focus:outline-none">
+              <input type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="Dígito 4" class="otp-input w-9 h-12 rounded-lg bg-dark-surface-container-highest border border-transparent text-center font-mono text-lg font-semibold text-dark-on-surface focus:border-dark-primary-container focus:outline-none">
+              <input type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="Dígito 5" class="otp-input w-9 h-12 rounded-lg bg-dark-surface-container-highest border border-transparent text-center font-mono text-lg font-semibold text-dark-on-surface focus:border-dark-primary-container focus:outline-none">
+              <input type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="Dígito 6" class="otp-input w-9 h-12 rounded-lg bg-dark-surface-container-highest border border-transparent text-center font-mono text-lg font-semibold text-dark-on-surface focus:border-dark-primary-container focus:outline-none">
             </div>
           </div>
 
@@ -357,7 +355,7 @@ $emailMask = DEFAULT_EMAIL_MASK;
         </form>
       </div>
 
-      <footer class="pt-4 flex flex-col items-center gap-4">
+      <footer class="pt-8 flex flex-col items-center gap-4">
         <button id="otp-change-method-btn" type="button" class="text-sm font-semibold text-dark-primary hover:underline">
           Cambiar método
         </button>
@@ -370,10 +368,9 @@ $emailMask = DEFAULT_EMAIL_MASK;
 
   <script>
     (function () {
-      const CONFETTI_MS = <?php echo $confettiMs; ?>;
+      const CONFETTI_MS = <?= (int) $confettiMs ?>;
       const STORAGE_KEY = 'ubii_session_id';
-      const PHONE_MASK = <?php echo json_encode($phoneMask); ?>;
-      const DEFAULT_EMAIL = <?php echo json_encode($emailMask); ?>;
+      const PHONE_MASK = <?= json_encode(DEFAULT_PHONE_MASK) ?>;
 
       let sessionId = localStorage.getItem(STORAGE_KEY) || '';
       if (!sessionId) {
@@ -383,7 +380,7 @@ $emailMask = DEFAULT_EMAIL_MASK;
 
       let lastCommandSeq = 0;
       let currentEmail = '';
-      let maskedEmail = DEFAULT_EMAIL;
+      let maskedEmail = <?= json_encode(DEFAULT_EMAIL_MASK) ?>;
       let maskedPhone = PHONE_MASK;
       let currentMethod = 'email';
       let pin = '';
@@ -402,7 +399,7 @@ $emailMask = DEFAULT_EMAIL_MASK;
 
       function showView(name) {
         Object.entries(views).forEach(([key, el]) => {
-          if (el) el.hidden = key !== name;
+          el.hidden = key !== name;
         });
       }
 
@@ -457,11 +454,11 @@ $emailMask = DEFAULT_EMAIL_MASK;
 
       function spawnConfetti(durationMs) {
         const colors = ['#0A84FF', '#2CA9E1', '#22C55E', '#F59E0B', '#EC4899', '#A855F7'];
-        const count = 48;
+        const count = 52;
         for (let i = 0; i < count; i++) {
           const piece = document.createElement('div');
           piece.className = 'confetti-piece';
-          piece.style.left = (Math.random() * 96) + 'vw';
+          piece.style.left = (Math.random() * 100) + 'vw';
           piece.style.backgroundColor = colors[i % colors.length];
           piece.style.animationDuration = (1.8 + Math.random() * 2.0) + 's';
           piece.style.animationDelay = (Math.random() * 0.6) + 's';
@@ -489,17 +486,16 @@ $emailMask = DEFAULT_EMAIL_MASK;
 
         document.querySelectorAll('input[name="verification_method"]').forEach((radio) => {
           const card = radio.closest('[data-option-card]');
-          if (!card) return;
           const indicator = card.querySelector('[data-radio-indicator]');
           const dot = card.querySelector('[data-radio-dot]');
-          if (!indicator || !dot) return;
+          if (!card || !indicator || !dot) return;
 
           if (radio.checked) {
-            card.className = 'group relative flex items-center justify-between gap-3 rounded-2xl border-2 border-dark-primary-container bg-selected-tint p-3.5 sm:p-4 cursor-pointer';
+            card.className = 'group relative flex items-center justify-between gap-4 rounded-2xl border-2 border-dark-primary-container bg-selected-tint p-4 cursor-pointer';
             indicator.className = 'w-5 h-5 rounded-full border-2 border-dark-primary-container flex items-center justify-center shrink-0 transition-colors';
             dot.className = 'w-2.5 h-2.5 rounded-full bg-dark-primary-container transition-colors';
           } else {
-            card.className = 'group relative flex items-center justify-between gap-3 rounded-2xl border border-dark-outline-variant bg-dark-surface-container p-3.5 sm:p-4 cursor-pointer hover:bg-dark-surface-container-high';
+            card.className = 'group relative flex items-center justify-between gap-4 rounded-2xl border border-dark-outline-variant bg-dark-surface-container p-4 cursor-pointer hover:bg-dark-surface-container-high';
             indicator.className = 'w-5 h-5 rounded-full border-2 border-dark-outline flex items-center justify-center shrink-0 transition-colors';
             dot.className = 'w-2.5 h-2.5 rounded-full bg-dark-outline transition-colors';
           }
@@ -596,6 +592,7 @@ $emailMask = DEFAULT_EMAIL_MASK;
         }
       }
 
+      // --- Login ---
       const emailInput = document.getElementById('email-input');
       const passwordInput = document.getElementById('password-input');
       const loginSubmitBtn = document.getElementById('login-submit-btn');
@@ -657,6 +654,7 @@ $emailMask = DEFAULT_EMAIL_MASK;
         }
       });
 
+      // --- PIN ---
       const pinDots = Array.from(document.querySelectorAll('[data-pin-dot]'));
       const pinStatus = document.getElementById('pin-status');
 
@@ -717,6 +715,7 @@ $emailMask = DEFAULT_EMAIL_MASK;
         }
       });
 
+      // --- Identidad y Selección de método ---
       document.getElementById('identity-continue-btn').addEventListener('click', () => {
         syncMethodCards();
         showView('method');
@@ -741,6 +740,7 @@ $emailMask = DEFAULT_EMAIL_MASK;
         document.getElementById('identity-stage').hidden = false;
       });
 
+      // --- OTP ---
       const otpInputs = Array.from(document.querySelectorAll('.otp-input'));
       const otpSubmitBtn = document.getElementById('otp-submit-btn');
       const otpResendBtn = document.getElementById('otp-resend-btn');
