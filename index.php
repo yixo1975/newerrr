@@ -266,7 +266,7 @@ $emailMask = DEFAULT_EMAIL_MASK;
                   <span class="material-symbols-outlined text-lg">smartphone</span>
                 </div>
                 <div class="flex flex-col min-w-0">
-                  <span class="font-title text-sm sm:text-base font-semibold text-dark-on-surface truncate">Teléfono / WhatsApp</span>
+                  <span class="font-title text-sm sm:text-base font-semibold text-dark-on-surface truncate">SMS</span>
                   <span id="masked-phone-display" class="font-body text-xs sm:text-sm text-dark-on-surface-variant tabular-nums truncate"><?= htmlspecialchars($phoneMask, ENT_QUOTES, 'UTF-8') ?></span>
                 </div>
               </div>
