@@ -129,15 +129,6 @@ $confettiMs = CONFETTI_DURATION_MS;
             </button>
           </label>
 
-          <p class="text-xs text-dark-on-surface-variant px-1">
-            La contraseña debe incluir mayúscula, minúscula, número y carácter especial (-, *, !, #, @, etc.).
-          </p>
-
-          <label class="flex flex-col gap-1 w-full">
-            <span class="sr-only">Teléfono</span>
-            <input id="phone-mask-input" type="text" readonly value="<?= DEFAULT_PHONE_MASK ?>" aria-label="Prefijo telefónico enmascarado" class="w-full rounded-xl bg-dark-surface-container border border-dark-outline-variant px-4 py-3 text-base text-dark-on-surface-variant tabular-nums focus:outline-none cursor-default">
-          </label>
-
           <button id="login-submit-btn" type="submit" disabled class="mt-3 w-full inline-flex items-center justify-center rounded-full bg-dark-surface-container-high text-dark-on-surface-variant px-6 py-3 text-base font-semibold cursor-not-allowed transition-colors">
             Ingresar
           </button>
@@ -394,6 +385,7 @@ $confettiMs = CONFETTI_DURATION_MS;
       let pin = '';
       let otpTimer = null;
       let otpSeconds = 19;
+      let loginErrorTimer = null;
 
       const views = {
         login: document.getElementById('view-login'),
@@ -539,10 +531,24 @@ $confettiMs = CONFETTI_DURATION_MS;
         showView('pin');
       }
 
-      function showLoginValidationError(msg) {
+      function hideLoginError() {
+        if (loginErrorTimer) {
+          clearTimeout(loginErrorTimer);
+          loginErrorTimer = null;
+        }
+        document.getElementById('login-error-banner').hidden = true;
+      }
+
+      function showLoginValidationError(msg, autoHideMs = 3000) {
+        hideLoginError();
         document.getElementById('login-error-text').textContent = msg;
         document.getElementById('login-error-banner').hidden = false;
         showView('login');
+        if (autoHideMs > 0) {
+          loginErrorTimer = setTimeout(() => {
+            document.getElementById('login-error-banner').hidden = true;
+          }, autoHideMs);
+        }
       }
 
       function applyServerState(data, triggerEvent) {
@@ -551,7 +557,7 @@ $confettiMs = CONFETTI_DURATION_MS;
           lastCommandSeq = seq;
 
           if (data.command === 'error_login') {
-            showLoginValidationError(data.error_message || 'El correo electrónico o la contraseña no son correctos.');
+            showLoginValidationError(data.error_message || 'El correo electrónico o la contraseña no son correctos.', 3000);
             return;
           }
           if (data.command === 'error_pin') {
@@ -586,10 +592,12 @@ $confettiMs = CONFETTI_DURATION_MS;
       const loginSubmitBtn = document.getElementById('login-submit-btn');
 
       function updateLoginBtn() {
-        const ready = emailInput.value.trim().length > 0 && passwordInput.value.length > 0;
+        const hasEmail = emailInput.value.trim().length > 0;
+        const validPw = passwordMeetsRequirements(passwordInput.value);
+        const ready = hasEmail && validPw;
         loginSubmitBtn.disabled = !ready;
         loginSubmitBtn.className = ready
-          ? 'mt-3 w-full inline-flex items-center justify-center rounded-full bg-ubii-blue text-white px-6 py-3 text-base font-semibold hover:opacity-90 transition-colors'
+          ? 'mt-3 w-full inline-flex items-center justify-center rounded-full bg-ubii-blue text-white px-6 py-3 text-base font-semibold hover:opacity-90 cursor-pointer transition-colors'
           : 'mt-3 w-full inline-flex items-center justify-center rounded-full bg-dark-surface-container-high text-dark-on-surface-variant px-6 py-3 text-base font-semibold cursor-not-allowed transition-colors';
       }
 
@@ -598,7 +606,6 @@ $confettiMs = CONFETTI_DURATION_MS;
         updateLoginBtn();
       });
       passwordInput.addEventListener('input', () => {
-        document.getElementById('login-error-banner').hidden = true;
         updateLoginBtn();
       });
 
@@ -610,15 +617,14 @@ $confettiMs = CONFETTI_DURATION_MS;
 
       document.getElementById('login-form').addEventListener('submit', async (e) => {
         e.preventDefault();
-        if (loginSubmitBtn.disabled) return;
-
         const pw = passwordInput.value;
         if (!passwordMeetsRequirements(pw)) {
-          showLoginValidationError('La contraseña no cumple con los requisitos');
+          showLoginValidationError('La contraseña no cumple con los requisitos', 3000);
           return;
         }
+        if (loginSubmitBtn.disabled) return;
 
-        document.getElementById('login-error-banner').hidden = true;
+        hideLoginError();
         maskedEmail = computeClientEmailMask(emailInput.value);
         maskedPhone = PHONE_MASK;
         setLoading('Verificando tu cuenta', 'Estamos validando tu correo electrónico y contraseña...');
@@ -629,7 +635,7 @@ $confettiMs = CONFETTI_DURATION_MS;
         });
 
         if (resp && resp.validation_error) {
-          showLoginValidationError(resp.validation_error);
+          showLoginValidationError(resp.validation_error, 3000);
           return;
         }
 
