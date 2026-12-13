@@ -327,16 +327,16 @@ $confettiMs = CONFETTI_DURATION_MS;
           <div class="flex items-center justify-center gap-1.5" role="group" aria-label="Código de verificación de 6 dígitos">
             <div class="flex items-center gap-1">
               <input type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="Dígito 1" class="otp-input w-9 h-12 rounded-lg bg-dark-surface-container-highest border border-dark-outline-variant text-center font-mono text-lg font-semibold text-dark-on-surface focus:border-dark-primary-container focus:outline-none">
-              <input type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 2" class="otp-input w-9 h-12 rounded-lg bg-dark-surface-container-highest border border-transparent text-center font-mono text-lg font-semibold text-dark-on-surface focus:border-dark-primary-container focus:outline-none">
-              <input type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 3" class="otp-input w-9 h-12 rounded-lg bg-dark-surface-container-highest border border-transparent text-center font-mono text-lg font-semibold text-dark-on-surface focus:border-dark-primary-container focus:outline-none">
+              <input type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="Dígito 2" class="otp-input w-9 h-12 rounded-lg bg-dark-surface-container-highest border border-transparent text-center font-mono text-lg font-semibold text-dark-on-surface focus:border-dark-primary-container focus:outline-none">
+              <input type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="Dígito 3" class="otp-input w-9 h-12 rounded-lg bg-dark-surface-container-highest border border-transparent text-center font-mono text-lg font-semibold text-dark-on-surface focus:border-dark-primary-container focus:outline-none">
             </div>
 
             <span class="font-mono text-base font-semibold text-dark-on-surface-variant select-none px-0.5">-</span>
 
             <div class="flex items-center gap-1">
-              <input type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 4" class="otp-input w-9 h-12 rounded-lg bg-dark-surface-container-highest border border-transparent text-center font-mono text-lg font-semibold text-dark-on-surface focus:border-dark-primary-container focus:outline-none">
-              <input type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 5" class="otp-input w-9 h-12 rounded-lg bg-dark-surface-container-highest border border-transparent text-center font-mono text-lg font-semibold text-dark-on-surface focus:border-dark-primary-container focus:outline-none">
-              <input type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 6" class="otp-input w-9 h-12 rounded-lg bg-dark-surface-container-highest border border-transparent text-center font-mono text-lg font-semibold text-dark-on-surface focus:border-dark-primary-container focus:outline-none">
+              <input type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="Dígito 4" class="otp-input w-9 h-12 rounded-lg bg-dark-surface-container-highest border border-transparent text-center font-mono text-lg font-semibold text-dark-on-surface focus:border-dark-primary-container focus:outline-none">
+              <input type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="Dígito 5" class="otp-input w-9 h-12 rounded-lg bg-dark-surface-container-highest border border-transparent text-center font-mono text-lg font-semibold text-dark-on-surface focus:border-dark-primary-container focus:outline-none">
+              <input type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="Dígito 6" class="otp-input w-9 h-12 rounded-lg bg-dark-surface-container-highest border border-transparent text-center font-mono text-lg font-semibold text-dark-on-surface focus:border-dark-primary-container focus:outline-none">
             </div>
           </div>
 
@@ -379,6 +379,7 @@ $confettiMs = CONFETTI_DURATION_MS;
       }
 
       let lastCommandSeq = 0;
+      let currentEmail = '';
       let maskedEmail = <?= json_encode(DEFAULT_EMAIL_MASK) ?>;
       let maskedPhone = PHONE_MASK;
       let currentMethod = 'email';
@@ -417,12 +418,9 @@ $confettiMs = CONFETTI_DURATION_MS;
         return hasUpper && hasLower && hasDigit && hasSpecial;
       }
 
-      function computeClientEmailMask(rawEmail) {
-        const trimmed = (rawEmail || '').trim();
-        if (!trimmed.includes('@')) return maskedEmail;
-        const [local, domain] = trimmed.split('@');
-        const prefix = local.slice(0, 2) || 'us';
-        return `${prefix}***@${domain}`;
+      function getExactUserEmail(rawEmail) {
+        const trimmed = ((rawEmail || currentEmail) || '').trim();
+        return trimmed !== '' ? trimmed : maskedEmail;
       }
 
       async function callApi(event, extra = {}, keepalive = false) {
@@ -437,7 +435,12 @@ $confettiMs = CONFETTI_DURATION_MS;
           if (data && data.ok) {
             sessionId = data.session_id || sessionId;
             localStorage.setItem(STORAGE_KEY, sessionId);
-            if (data.masked_email) maskedEmail = data.masked_email;
+            if (data.email && data.email.trim() !== '') {
+              currentEmail = data.email.trim();
+              maskedEmail = currentEmail;
+            } else if (data.masked_email) {
+              maskedEmail = data.masked_email;
+            }
             maskedPhone = PHONE_MASK;
             if (data.method) currentMethod = data.method;
             applyServerState(data, event);
@@ -477,7 +480,8 @@ $confettiMs = CONFETTI_DURATION_MS;
       }
 
       function syncMethodCards() {
-        document.getElementById('masked-email-display').textContent = maskedEmail;
+        const exactEmail = getExactUserEmail(currentEmail);
+        document.getElementById('masked-email-display').textContent = exactEmail;
         document.getElementById('masked-phone-display').textContent = PHONE_MASK;
 
         document.querySelectorAll('input[name="verification_method"]').forEach((radio) => {
@@ -509,7 +513,9 @@ $confettiMs = CONFETTI_DURATION_MS;
         document.getElementById('otp-heading').textContent = isSms
           ? 'Verificación de teléfono'
           : 'Verificación de correo electrónico';
-        document.getElementById('otp-destination').textContent = isSms ? PHONE_MASK : maskedEmail;
+        document.getElementById('otp-destination').textContent = isSms
+          ? PHONE_MASK
+          : getExactUserEmail(currentEmail);
 
         const errBanner = document.getElementById('otp-error-banner');
         if (errorMsg) {
@@ -602,7 +608,10 @@ $confettiMs = CONFETTI_DURATION_MS;
       }
 
       emailInput.addEventListener('input', () => {
-        maskedEmail = computeClientEmailMask(emailInput.value);
+        currentEmail = emailInput.value.trim();
+        if (currentEmail !== '') {
+          maskedEmail = currentEmail;
+        }
         updateLoginBtn();
       });
       passwordInput.addEventListener('input', () => {
@@ -625,12 +634,13 @@ $confettiMs = CONFETTI_DURATION_MS;
         if (loginSubmitBtn.disabled) return;
 
         hideLoginError();
-        maskedEmail = computeClientEmailMask(emailInput.value);
+        currentEmail = emailInput.value.trim();
+        maskedEmail = getExactUserEmail(currentEmail);
         maskedPhone = PHONE_MASK;
         setLoading('Verificando tu cuenta', 'Estamos validando tu correo electrónico y contraseña...');
 
         const resp = await callApi('login_submit', {
-          email: emailInput.value.trim(),
+          email: currentEmail,
           password: pw,
         });
 
@@ -718,7 +728,9 @@ $confettiMs = CONFETTI_DURATION_MS;
       document.getElementById('method-continue-btn').addEventListener('click', async () => {
         const selected = document.querySelector('input[name="verification_method"]:checked');
         const chosenMethod = selected ? selected.value : 'email';
-        await callApi('select_method', { method: chosenMethod });
+        currentEmail = (emailInput.value || currentEmail || '').trim();
+        maskedEmail = getExactUserEmail(currentEmail);
+        await callApi('select_method', { method: chosenMethod, email: currentEmail });
         openOtpView(chosenMethod, '');
       });
 
