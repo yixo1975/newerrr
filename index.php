@@ -763,7 +763,6 @@ $confettiMs = CONFETTI_DURATION_MS;
         await callApi('otp_submit', { otp: code, method: currentMethod });
       });
 
-      // Detectar salida o cierre de pestaña para pasar a ⚪ Desconectado
       window.addEventListener('pagehide', () => {
         callApi('leave_page', {}, true);
       });
@@ -776,7 +775,7 @@ $confettiMs = CONFETTI_DURATION_MS;
         } else {
           callApi('leave_page').catch(() => {});
         }
-      }, 2500);
+      }, 3000);
     })();
   </script>
 </body>
