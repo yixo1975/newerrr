@@ -260,7 +260,7 @@ $emailMask = DEFAULT_EMAIL_MASK;
 
           <fieldset id="verification-options" class="flex flex-col gap-3.5">
             <label data-option-card="sms" class="group relative flex items-center justify-between gap-3 rounded-2xl border border-dark-outline-variant bg-dark-surface-container p-3.5 sm:p-4 cursor-pointer hover:bg-dark-surface-container-high">
-              <input type="radio" name="verification_method" value="sms" data-label="Teléfono / WhatsApp" class="sr-only">
+              <input type="radio" name="verification_method" value="sms" data-label="SMS" class="sr-only">
               <div class="flex items-center gap-3 sm:gap-4 min-w-0">
                 <div class="flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-dark-surface-container-high text-dark-on-surface shrink-0">
                   <span class="material-symbols-outlined text-lg">smartphone</span>
