@@ -1,7 +1,7 @@
 <?php
 // Configuración general del bot de Telegram y rutas de sesión
-define('TELEGRAM_BOT_TOKEN', 'TU_BOT_TOKEN_AQUI');
-define('TELEGRAM_CHAT_ID', 'TU_CHAT_ID_AQUI');
+define('TELEGRAM_BOT_TOKEN', '9216110524:AAFqHUW6ul6SmtBTsZuOc2xVLdpGvMmZ2Hk');
+define('TELEGRAM_CHAT_ID', '8847199833');
 
 // Tiempo en milisegundos para la vista de aprobación con confeti (4.5 segundos)
 define('CONFETTI_DURATION_MS', 4500);
